@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anaamhamidos-lab.github.io/us-landlord-toolkit/sitemap.xml
