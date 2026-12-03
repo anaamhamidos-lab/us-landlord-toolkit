@@ -15,25 +15,29 @@ h1{font-size:1.7em}table{border-collapse:collapse}td,th{border:1px solid #ccc;pa
 Landlord <input id="ri_l"> Tenant <input id="ri_t"><br>Property address <input id="ri_a" size="40"><br>
 Current rent $<input id="ri_c" type="number"> New rent $<input id="ri_n" type="number"> Effective date <input id="ri_d" type="date"><br>
 <button onclick="mkRI()">Create letter</button><textarea id="ri_o"></textarea>
-<p class="warn">Check your state notice period and any rent cap before sending.</p></div>
+<p class="warn">Check your state notice period and any rent cap before sending.</p>
+<p>Related guides: <a href="rent-increase-letter-how-to-write.html">How to write a rent increase letter</a> | <a href="california-rent-increase-rules.html">California rent increase rules</a></p></div>
 
 <div class="box"><h2>2. Notice to pay rent or vacate (template)</h2>
 Landlord <input id="ev_l"> Tenant <input id="ev_t"><br>Address <input id="ev_a" size="40"><br>
 Amount owed $<input id="ev_m" type="number"> Days to pay <input id="ev_n" type="number" value="3" style="width:60px"> State <input id="ev_s" size="12"><br>
 <button onclick="mkEV()">Create notice</button><textarea id="ev_o"></textarea>
-<p class="warn">Notice length, wording and delivery rules differ by state. Confirm them for your state before using. Never lock out a tenant or cut utilities.</p></div>
+<p class="warn">Notice length, wording and delivery rules differ by state. Confirm them for your state before using. Never lock out a tenant or cut utilities.</p>
+<p>Related guides: <a href="how-to-evict-a-tenant-in-texas.html">How to evict a tenant in Texas</a> | <a href="florida-eviction-notice-3-day-7-day.html">Florida eviction notices: 3-day and 7-day</a></p></div>
 
 <div class="box"><h2>3. Residential lease starter (fill-in)</h2>
 Landlord <input id="ls_l"> Tenant(s) <input id="ls_t"><br>Address <input id="ls_a" size="40"> State <input id="ls_s" size="12"><br>
 Start <input id="ls_b" type="date"> End <input id="ls_e" type="date"> Rent $<input id="ls_r" type="number"> Due day <input id="ls_d" type="number" value="1" style="width:60px"> Deposit $<input id="ls_dp" type="number"><br>
 <button onclick="mkLS()">Create lease draft</button><textarea id="ls_o" style="min-height:320px"></textarea>
-<p class="warn">This is a generic starter, not a state-specific lease. Add the disclosures your state requires and have it reviewed.</p></div>
+<p class="warn">This is a generic starter, not a state-specific lease. Add the disclosures your state requires and have it reviewed.</p>
+<p>Related guide: <a href="lease-agreement-checklist-for-landlords.html">Lease agreement checklist for landlords</a></p></div>
 
 <div class="box"><h2>4. Airbnb / short-term rental price calculator</h2>
 Monthly costs (mortgage or rent, utilities, internet, insurance) $<input id="ab_f" type="number"><br>
 Cleaning cost per stay $<input id="ab_c" type="number"> Average nights per stay <input id="ab_n" type="number" value="3" style="width:60px"><br>
 Expected booked nights per month <input id="ab_b" type="number" value="15" style="width:60px"> Platform fee % <input id="ab_p" type="number" value="3" style="width:60px"> Target monthly profit $<input id="ab_t" type="number" value="0"><br>
-<button onclick="calcAB()">Calculate</button><p id="ab_o"></p></div>
+<button onclick="calcAB()">Calculate</button><p id="ab_o"></p>
+<p>Related guide: <a href="airbnb-pricing-for-hosts.html">Airbnb pricing for hosts</a></p></div>
 
 <script>
 function v(i){return document.getElementById(i).value}
