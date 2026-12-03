@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Landlord Toolkit: Free Landlord Templates and Calculators</title><meta name="description" content="Free rent increase letter, eviction notice template, lease starter and Airbnb price calculator for US landlords."><style>body{font-family:system-ui,Arial,sans-serif;max-width:820px;margin:0 auto;padding:16px;line-height:1.6;color:#1a1a1a}
+nav a{margin-right:14px}header{border-bottom:1px solid #ddd;margin-bottom:20px}
+.box{background:#f5f8fb;border:1px solid #d5e0ea;padding:14px;border-radius:8px;margin:16px 0}
+.warn{background:#fff7e6;border:1px solid #f0d9a8;padding:10px;border-radius:8px;font-size:.92em}
+input,select,textarea,button{font:inherit;padding:6px;margin:3px 0;max-width:100%}textarea{width:100%;min-height:200px}
+button{background:#1f6feb;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+h1{font-size:1.7em}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 10px}</style></head><body>
+<header><h2><a href="index.html" style="text-decoration:none;color:inherit">US Landlord Toolkit</a></h2>
+<nav><a href="index.html">Free tools</a><a href="guides.html">Guides</a></nav></header>
+<main>
+<h1>US Landlord Toolkit</h1>
+<p>Free templates and a calculator for US landlords. Fill in the fields, copy the result and review it before use.</p>
+<div class="box"><h2>1. Rent increase letter</h2>
+Landlord <input id="ri_l"> Tenant <input id="ri_t"><br>Property address <input id="ri_a" size="40"><br>
+Current rent $<input id="ri_c" type="number"> New rent $<input id="ri_n" type="number"> Effective date <input id="ri_d" type="date"><br>
+<button onclick="mkRI()">Create letter</button><textarea id="ri_o"></textarea>
+<p class="warn">Check your state notice period and any rent cap before sending.</p></div>
+
+<div class="box"><h2>2. Notice to pay rent or vacate (template)</h2>
+Landlord <input id="ev_l"> Tenant <input id="ev_t"><br>Address <input id="ev_a" size="40"><br>
+Amount owed $<input id="ev_m" type="number"> Days to pay <input id="ev_n" type="number" value="3" style="width:60px"> State <input id="ev_s" size="12"><br>
+<button onclick="mkEV()">Create notice</button><textarea id="ev_o"></textarea>
+<p class="warn">Notice length, wording and delivery rules differ by state. Confirm them for your state before using. Never lock out a tenant or cut utilities.</p></div>
+
+<div class="box"><h2>3. Residential lease starter (fill-in)</h2>
+Landlord <input id="ls_l"> Tenant(s) <input id="ls_t"><br>Address <input id="ls_a" size="40"> State <input id="ls_s" size="12"><br>
+Start <input id="ls_b" type="date"> End <input id="ls_e" type="date"> Rent $<input id="ls_r" type="number"> Due day <input id="ls_d" type="number" value="1" style="width:60px"> Deposit $<input id="ls_dp" type="number"><br>
+<button onclick="mkLS()">Create lease draft</button><textarea id="ls_o" style="min-height:320px"></textarea>
+<p class="warn">This is a generic starter, not a state-specific lease. Add the disclosures your state requires and have it reviewed.</p></div>
+
+<div class="box"><h2>4. Airbnb / short-term rental price calculator</h2>
+Monthly costs (mortgage or rent, utilities, internet, insurance) $<input id="ab_f" type="number"><br>
+Cleaning cost per stay $<input id="ab_c" type="number"> Average nights per stay <input id="ab_n" type="number" value="3" style="width:60px"><br>
+Expected booked nights per month <input id="ab_b" type="number" value="15" style="width:60px"> Platform fee % <input id="ab_p" type="number" value="3" style="width:60px"> Target monthly profit $<input id="ab_t" type="number" value="0"><br>
+<button onclick="calcAB()">Calculate</button><p id="ab_o"></p></div>
+
+<script>
+function v(i){return document.getElementById(i).value}
+function d(s){return s?new Date(s+"T00:00:00").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):"[date]"}
+function mkRI(){document.getElementById("ri_o").value=
+"Date: "+new Date().toLocaleDateString("en-US")+"\n\nTo: "+(v("ri_t")||"[Tenant]")+"\nProperty: "+(v("ri_a")||"[Address]")+
+"\n\nNotice of rent increase\n\nDear "+(v("ri_t")||"[Tenant]")+",\n\nThis letter is written notice that your monthly rent will change from $"+(v("ri_c")||"[current]")+" to $"+(v("ri_n")||"[new]")+
+", effective "+d(v("ri_d"))+". All other lease terms stay the same.\n\nIf you have questions, please contact me.\n\nSincerely,\n"+(v("ri_l")||"[Landlord]")}
+function mkEV(){document.getElementById("ev_o").value=
+"NOTICE TO PAY RENT OR VACATE\n\nTo: "+(v("ev_t")||"[Tenant]")+"\nPremises: "+(v("ev_a")||"[Address]")+
+"\n\nYou owe $"+(v("ev_m")||"[amount]")+" in unpaid rent. You must pay in full or move out within "+(v("ev_n")||"[days]")+" days after delivery of this notice"+(v("ev_s")?" (state: "+v("ev_s")+")":"")+
+". If you do not, the landlord may file a court action to recover possession and any amounts allowed by law.\n\nDate delivered: __________  Method: __________\n\n"+(v("ev_l")||"[Landlord]")+"\nSignature: __________"}
+function mkLS(){document.getElementById("ls_o").value=
+"RESIDENTIAL LEASE AGREEMENT"+(v("ls_s")?" ("+v("ls_s")+")":"")+"\n\n1. Parties. Landlord: "+(v("ls_l")||"[Landlord]")+". Tenant(s): "+(v("ls_t")||"[Tenant(s)]")+".\n2. Property. "+(v("ls_a")||"[Address]")+".\n3. Term. From "+d(v("ls_b"))+" to "+d(v("ls_e"))+".\n4. Rent. $"+(v("ls_r")||"[rent]")+" per month, due on day "+(v("ls_d")||"1")+" of each month.\n5. Late fee. [Set a fee that your state allows.]\n6. Security deposit. $"+(v("ls_dp")||"[deposit]")+", held and returned as required by state law.\n7. Utilities. [State who pays which utility.]\n8. Use. Residential use only by the named tenants.\n9. Pets and smoking. [Fill in.]\n10. Maintenance. Tenant reports problems in writing. Landlord repairs as required by law.\n11. Entry. Landlord may enter with notice as required by state law, or in an emergency.\n12. Subletting. Not allowed without written consent.\n13. Required disclosures. [Add your state's required disclosures, for example lead paint for pre-1978 homes.]\n14. Ending the lease. [Describe renewal and notice terms.]\n\nLandlord signature/date: __________\nTenant signature/date: __________"}
+function calcAB(){var f=+v("ab_f"),c=+v("ab_c"),n=+v("ab_n")||1,b=+v("ab_b")||1,p=(+v("ab_p"))/100,t=+v("ab_t");
+var stays=b/n,cost=f+c*stays+t;var rate=cost/(b*(1-p));
+document.getElementById("ab_o").innerHTML="Break-even plus target nightly rate: <b>$"+rate.toFixed(2)+"</b> per night, across "+b+" booked nights per month. Compare with similar listings in your area.";}
+</script>
+<p><b>Compare landlord software:</b> see <a href="guides.html">our guides</a> for more help.</p>
+</main><hr><p class="warn">General information only, not legal advice. Landlord-tenant law changes and varies by state and city. Check the current statute or ask a local attorney before you act.</p></body></html>
