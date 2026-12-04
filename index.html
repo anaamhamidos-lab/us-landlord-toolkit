@@ -39,6 +39,12 @@ Expected booked nights per month <input id="ab_b" type="number" value="15" style
 <button onclick="calcAB()">Calculate</button><p id="ab_o"></p>
 <p>Related guide: <a href="airbnb-pricing-for-hosts.html">Airbnb pricing for hosts</a></p></div>
 
+<div class="box"><h2>5. Security deposit itemized return letter</h2>
+Landlord <input id="sd_l"> Tenant <input id="sd_t"><br>Property address <input id="sd_a" size="40"><br>Deposit held $<input id="sd_d" type="number"> Move-out date <input id="sd_m" type="date"><br>Deductions (one per line, as amount - reason)<br><textarea id="sd_x" style="min-height:100px" placeholder="e.g. 150 - Repaint living room wall"></textarea><br>
+<button onclick="mkSD()">Create letter</button><textarea id="sd_o"></textarea>
+<p class="warn">Your state sets the return deadline and what proof you must include. Check it before sending.</p>
+<p>Related guides: <a href="security-deposit-rules-texas-florida-california.html">Security deposit rules compared</a> | <a href="california-security-deposit-rules.html">California security deposit rules</a> | <a href="florida-security-deposit-rules.html">Florida security deposit rules</a></p></div>
+
 <script>
 function v(i){return document.getElementById(i).value}
 function d(s){return s?new Date(s+"T00:00:00").toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):"[date]"}
@@ -55,6 +61,10 @@ function mkLS(){document.getElementById("ls_o").value=
 function calcAB(){var f=+v("ab_f"),c=+v("ab_c"),n=+v("ab_n")||1,b=+v("ab_b")||1,p=(+v("ab_p"))/100,t=+v("ab_t");
 var stays=b/n,cost=f+c*stays+t;var rate=cost/(b*(1-p));
 document.getElementById("ab_o").innerHTML="Break-even plus target nightly rate: <b>$"+rate.toFixed(2)+"</b> per night, across "+b+" booked nights per month. Compare with similar listings in your area.";}
+function mkSD(){var lines=v("sd_x").split("\n").filter(function(s){return s.trim()}),tot=0,items=lines.map(function(s){var m=s.match(/^\s*([0-9]+(?:\.[0-9]+)?)\s*-\s*(.+)/);if(m){tot+=+m[1];return "- $"+m[1]+": "+m[2];}return "- "+s;});
+var dep=+v("sd_d")||0,rem=dep-tot;
+document.getElementById("sd_o").value=
+"SECURITY DEPOSIT ITEMIZED RETURN\n\nTo: "+(v("sd_t")||"[Tenant]")+"\nPremises: "+(v("sd_a")||"[Address]")+"\nMove-out date: "+(v("sd_m")||"[date]")+"\n\nDeposit held: $"+dep.toFixed(2)+"\nDeductions:\n"+(items.length?items.join("\n"):"- None")+"\nTotal deductions: $"+tot.toFixed(2)+"\nAmount returned: $"+rem.toFixed(2)+"\n\nPayment method: __________\n\n"+(v("sd_l")||"[Landlord]")+"\nSignature/date: __________"}
 </script>
 <div class="box"><b>Recommended: free property management software.</b> For US landlords who want online rent collection, lease signing and maintenance tracking, we suggest <a href="https://innago.com/best-rental-management-software-mbl/?utm_source=Manual&amp;utm_medium=Affiliate+Program&amp;utm_campaign=11111111&amp;utm_id=landlordtoolkit" rel="sponsored nofollow">Innago</a>, which is free for landlords.
 <p style="font-size:.85em;color:#555">Affiliate disclosure: if you sign up through this link, we may earn a commission at no extra cost to you.</p></div>
